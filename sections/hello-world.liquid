@@ -1,143 +1,159 @@
 {% comment %}
-  Welcome to Shopify theme development!
+  Template moderno e minimalista para jovens - Loja Parello
+  Criado por ChatGPT (GPT-5)
 {% endcomment %}
 
-<div class="welcome full-width">
-  <div class="welcome-content">
-    <div>
-      <h1>Loja Parello</h1>
-
-      <p class="welcome-description">
-        The Skeleton theme is a minimal, carefully structured Shopify theme designed to help you quickly get started.
-        Designed with modularity, maintainability, and Shopify's best practices in mind.
+<div class="hero full-width">
+  <div class="hero-content">
+    <div class="text">
+      <h1>Bem-vindo à <span>Parello</span></h1>
+      <p class="hero-subtitle">
+        Lojas de moda jovem com estilo autêntico, energia vibrante e compromisso sustentável.
       </p>
-
-      <p class="welcome-description">
-        Themes shape the online store experience for merchants and their customers. Build fast, flexible themes at scale
-        using Liquid, Shopify's theme templating language, along with HTML, CSS, JavaScript, and JSON.
-      </p>
+      <a href="/collections" class="cta-button">Explorar Coleções</a>
     </div>
-    <div class="icon">
-      <img src="{{ 'shoppy-x-ray.svg' | asset_url }}" width="300" height="300">
+    <div class="image">
+      
     </div>
   </div>
 </div>
 
-<div class="highlights">
-  <div class="highlight">
-    <h3>Key Concepts</h3>
-    <p class="highlight-description">
-      Shopify themes are a package of template files, building blocks, and supporting assets. Use these building blocks
-      to create modular, customizable themes.
-    </p>
-    <p>{{ 'Learn more about key concepts' | link_to: 'https://shopify.dev/docs/storefronts/themes/architecture' }}</p>
+<div class="features">
+  <div class="feature-card">
+    <h3> Autenticidade</h3>
+    <p>Looks criados para expressar sua identidade — do casual ao ousado, sempre com personalidade.</p>
   </div>
 
-  <div class="highlight">
-    <h3>Liquid</h3>
-    <p class="highlight-description">
-      The Liquid templating language is the backbone of Shopify themes, and is used to load dynamic content on
-      storefronts. Extend Liquid objects to store and present custom data using metafields.
-    </p>
-    <p>{{ 'View the Liquid reference' | link_to: 'https://shopify.dev/docs/api/liquid' }}</p>
+  <div class="feature-card">
+    <h3> Energia Jovem</h3>
+    <p>Cores vibrantes, cortes modernos e peças que acompanham o ritmo da sua vida.</p>
   </div>
 
-  <div class="highlight">
-    <h3>Best Practices</h3>
-    <p class="highlight-description">
-      To optimize your theme development experience, Shopify has established a set of best practices that you can refer
-      to when developing your theme and setting up your toolchains and processes.
-    </p>
-    <p>{{ 'Follow best practices' | link_to: 'https://shopify.dev/docs/storefronts/themes/best-practices' }}</p>
+  <div class="feature-card">
+    <h3> Estilo Sustentável</h3>
+    <p>Moda consciente, feita com materiais de qualidade e respeito ao meio ambiente.</p>
   </div>
 </div>
 
 {% stylesheet %}
-  .welcome {
-    display: grid;
-    grid-template-columns: var(--content-grid);
-    background-color: #f6f6f7;
-    padding: 72px 0;
+  :root {
+    --color-primary: #7f5af0;
+    --color-secondary: #2cb67d;
+    --color-bg: #f9f9fb;
+    --color-text: #16161a;
+    --color-muted: #72757e;
   }
 
-  .welcome-content {
+  body {
+    background-color: var(--color-bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    background: linear-gradient(135deg, #000000 0%, #ffffff 100%);
+    color: white;
+    padding: 80px 0;
+  }
+
+  .hero-content {
     grid-column: 2;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    width: 100%;
+    justify-content: space-between;
+    gap: 2rem;
     padding: 0 24px;
   }
 
-  .welcome-description {
-    max-width: 80ch;
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 span {
+    color: #fffffe;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: #e0defc;
+    margin-bottom: 2rem;
     line-height: 1.4;
-    margin-top: 1.5rem;
   }
 
-  .icon {
-    width: 300px;
+  .cta-button {
+    background-color: #fffffe;
+    color: var(--color-primary);
+    padding: 12px 28px;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
   }
 
-  .highlights {
+  .cta-button:hover {
+    background-color: var(--color-secondary);
+    color: white;
+  }
+
+  .features {
     display: grid;
-    gap: 2rem;
     grid-template-columns: repeat(3, 1fr);
-    margin-top: 50px;
+    gap: 2rem;
+    margin: 80px auto;
+    padding: 0 24px;
+    max-width: 1100px;
   }
 
-  @media (max-width: 1100px) {
-    .highlights {
+  .feature-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    padding: 32px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  }
+
+  .feature-card h3 {
+    font-size: 1.2rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  .feature-card p {
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .hero-content {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .features {
       grid-template-columns: 1fr;
     }
-  }
-
-  .highlight {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 24px;
-    border-radius: 8px;
-    background-color: #eef3ff;
-    color: rgb(92, 95, 98);
-    line-height: 1.4;
-  }
-
-  .highlight > * + * {
-    margin-top: 1rem;
-  }
-
-  .highlight h3 {
-    font-size: 1rem;
-    color: rgb(32, 34, 35);
-  }
-
-  .highlight-description {
-    flex: 1 1;
-  }
-
-  .highlight a {
-    display: flex;
-    width: fit-content;
-    background-color: rgb(250, 251, 251);
-    box-shadow: rgba(0, 0, 0, 0.2) 0px -3px 0px 0px inset, rgba(255, 255, 255, 0.9) 0px 2px 0px 0px inset;
-    border: 1px solid rgb(140, 145, 150);
-    border-radius: 4px;
-    color: rgb(92, 95, 98);
-    padding: 3px 10px 5px;
-    text-decoration: none;
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Hello World",
+  "name": "Template Jovem - Parello",
   "settings": [],
   "presets": [
     {
-      "name": "Hello World Template",
-      "category": "Demo"
+      "name": "Página Jovem Minimalista",
+      "category": "Landing Pages"
     }
   ]
 }
