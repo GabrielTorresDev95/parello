@@ -1,158 +1,294 @@
 {% comment %}
-  Template moderno e minimalista para jovens - Loja Parello
+  Template SHEIN-style para Loja Parello
   Criado por ChatGPT (GPT-5)
 {% endcomment %}
 
-<div class="hero full-width">
-  <div class="hero-content">
-    <div class="text">
-      <h1>Bem-vindo à <span>Parello</span></h1>
-      <p class="hero-subtitle">
-        Lojas de moda jovem com estilo autêntico, energia vibrante e compromisso sustentável.
-      </p>
-      <a href="/collections" class="cta-button">Explorar Coleções</a>
+<!-- === BANNER PRINCIPAL === -->
+<section class="main-banner">
+  <div class="banner-content">
+    <h1>Moda Jovem com Atitude</h1>
+    <p>Descubra as coleções Parello — estilo autêntico, conforto e consciência ambiental.</p>
+    <a href="/collections" class="shop-now">Comprar Agora</a>
+  </div>
+</section>
+
+<!-- === CATEGORIAS EM DESTAQUE === -->
+<section class="categories">
+  <h2>Categorias em Destaque</h2>
+  <div class="category-grid">
+    <div class="category-card">
+      <img src="https://cdn.shopify.com/s/files/1/0680/4150/7113/files/camisetas.jpg?v=1" alt="Camisetas">
+      <span>Camisetas</span>
     </div>
-    <div class="image">
-      
+    <div class="category-card">
+      <img src="https://cdn.shopify.com/s/files/1/0680/4150/7113/files/bermudas.jpg?v=1" alt="Bermudas">
+      <span>Bermudas</span>
+    </div>
+    <div class="category-card">
+      <img src="https://cdn.shopify.com/s/files/1/0680/4150/7113/files/calcas.jpg?v=1" alt="Calças">
+      <span>Calças</span>
+    </div>
+    <div class="category-card">
+      <img src="https://cdn.shopify.com/s/files/1/0680/4150/7113/files/acessorios.jpg?v=1" alt="Acessórios">
+      <span>Acessórios</span>
     </div>
   </div>
-</div>
+</section>
 
-<div class="features">
-  <div class="feature-card">
-    <h3> Autenticidade</h3>
-    <p>Looks criados para expressar sua identidade — do casual ao ousado, sempre com personalidade.</p>
+<!-- === CARROSSEL DE PRODUTOS === -->
+<section class="product-carousel">
+  <h2>Mais Vendidos</h2>
+  <div class="carousel-track">
+    {% for product in collections.frontpage.products limit:8 %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}">
+          <h4>{{ product.title }}</h4>
+          <p class="price">{{ product.price | money }}</p>
+        </a>
+      </div>
+    {% endfor %}
   </div>
+</section>
 
-  <div class="feature-card">
-    <h3> Energia Jovem</h3>
-    <p>Cores vibrantes, cortes modernos e peças que acompanham o ritmo da sua vida.</p>
+<!-- === SEÇÃO DE PROMOÇÕES === -->
+<section class="promo-banner">
+  <div class="promo-content">
+    <h3>Frete Grátis em pedidos acima de R$199</h3>
+    <a href="/collections" class="promo-btn">Aproveitar</a>
   </div>
+</section>
 
-  <div class="feature-card">
-    <h3> Estilo Sustentável</h3>
-    <p>Moda consciente, feita com materiais de qualidade e respeito ao meio ambiente.</p>
+<!-- === SOBRE A MARCA === -->
+<section class="about">
+  <div class="about-content">
+    <h2>Sobre a Parello</h2>
+    <p>Inspirada pela juventude, criatividade e sustentabilidade. Cada peça da Parello é feita para quem quer se vestir com propósito e atitude.</p>
   </div>
-</div>
+</section>
 
 {% stylesheet %}
-  :root {
-    --color-primary: #7f5af0;
-    --color-secondary: #2cb67d;
-    --color-bg: #f9f9fb;
-    --color-text: #16161a;
-    --color-muted: #72757e;
-  }
+:root {
+  --color-primary: #000;
+  --color-secondary: #ff385c;
+  --color-bg: #fff;
+  --color-text: #111;
+  --color-gray: #777;
+}
 
-  body {
-    background-color: var(--color-bg);
-    font-family: 'Inter', sans-serif;
-    color: var(--color-text);
-  }
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  margin: 0;
+  padding: 0;
+}
 
-  .hero {
-    display: grid;
-    grid-template-columns: var(--content-grid);
-    background: linear-gradient(135deg, #000000 0%, #ffffff 100%);
-    color: white;
-    padding: 80px 0;
-  }
+/* === BANNER PRINCIPAL === */
+.main-banner {
+  background: url('https://cdn.shopify.com/s/files/1/0680/4150/7113/files/banner_parello.jpg?v=1') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+}
 
-  .hero-content {
-    grid-column: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 0 24px;
-  }
+.main-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
 
-  .hero h1 {
-    font-size: 2.8rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-  }
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
 
-  .hero h1 span {
-    color: #fffffe;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  }
+.banner-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
 
-  .hero-subtitle {
-    font-size: 1.2rem;
-    color: #e0defc;
-    margin-bottom: 2rem;
-    line-height: 1.4;
-  }
+.banner-content p {
+  color: #f5f5f5;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
 
-  .cta-button {
-    background-color: #fffffe;
-    color: var(--color-primary);
-    padding: 12px 28px;
-    border-radius: 9999px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-  }
+.shop-now {
+  background: var(--color-secondary);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
 
-  .cta-button:hover {
-    background-color: var(--color-secondary);
-    color: white;
-  }
+.shop-now:hover {
+  background: #ff5a76;
+}
 
-  .features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin: 80px auto;
-    padding: 0 24px;
-    max-width: 1100px;
-  }
+/* === CATEGORIAS === */
+.categories {
+  text-align: center;
+  padding: 60px 20px;
+}
 
-  .feature-card {
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    padding: 32px;
-    text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
+.categories h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
 
-  .feature-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-  }
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
 
-  .feature-card h3 {
-    font-size: 1.2rem;
-    color: var(--color-primary);
-    margin-bottom: 1rem;
-  }
+.category-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
 
-  .feature-card p {
-    color: var(--color-muted);
-    line-height: 1.5;
-  }
+.category-card:hover {
+  transform: translateY(-4px);
+}
 
-  @media (max-width: 900px) {
-    .hero-content {
-      flex-direction: column;
-      text-align: center;
-    }
+.category-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
 
-    .features {
-      grid-template-columns: 1fr;
-    }
+.category-card span {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* === PRODUTOS === */
+.product-carousel {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.product-carousel h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  gap: 1.2rem;
+  scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  flex: 0 0 180px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 8px;
+  transition: box-shadow 0.3s;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.product-card h4 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.product-card .price {
+  color: var(--color-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* === PROMOÇÃO === */
+.promo-banner {
+  background: var(--color-secondary);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.promo-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 24px;
+  background: white;
+  color: var(--color-secondary);
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.promo-btn:hover {
+  background: #fff5f7;
+}
+
+/* === SOBRE === */
+.about {
+  background: #f8f8f8;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.about h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.about p {
+  color: var(--color-gray);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .banner-content h1 {
+    font-size: 1.8rem;
   }
+}
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Template Jovem - Parello",
+  "name": "Página - Parello",
   "settings": [],
   "presets": [
     {
-      "name": "Página Jovem Minimalista",
+      "name": "Página Minimalista",
       "category": "Landing Pages"
     }
   ]
